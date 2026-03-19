@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuenta Regresiva</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #temporizador {
+            font-size: 50px;
+            font-weight: bold;
+            background-color: #34495e;
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 15px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background-color: #2ecc71;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Temporizador de Cuenta Regresiva</h1>
+
+<div id="temporizador">00:00</div>
+
+<br>
+
+<input type="number" id="minutos" placeholder="Minutos">
+<button onclick="iniciar()">Iniciar</button>
+
+<script>
+    let intervalo;
+
+    function iniciar() {
+        clearInterval(intervalo);
+
+        let minutos = parseInt(document.getElementById("minutos").value);
+
+        if (isNaN(minutos) || minutos <= 0) {
+            alert("Ingrese un número válido");
+            return;
+        }
+
+        let tiempo = minutos * 60;
+
+        intervalo = setInterval(() => {
+            let min = Math.floor(tiempo / 60);
+            let seg = tiempo % 60;
+
+            document.getElementById("temporizador").textContent =
+                String(min).padStart(2, '0') + ":" + String(seg).padStart(2, '0');
+
+            tiempo--;
+
+            if (tiempo < 0) {
+                clearInterval(intervalo);
+                document.getElementById("temporizador").textContent = "⏰ Tiempo terminado";
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

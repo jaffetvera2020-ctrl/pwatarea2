@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrusel de Imágenes</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .carrusel {
+            position: relative;
+            width: 400px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .imagenes {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .imagenes img {
+            width: 400px;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Botones */
+        .btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .btn:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Carrusel de Imágenes</h1>
+
+<div class="carrusel">
+    <div class="imagenes" id="imagenes">
+        <img src="650_1200.jpeg">
+        <img src="6850098fb772b.jpeg">
+        <img src="0u2aefrzacmc1.jpeg">
+    </div>
+
+    <button class="btn prev" onclick="anterior()">❮</button>
+    <button class="btn next" onclick="siguiente()">❯</button>
+</div>
+
+<script>
+    let indice = 0;
+    const imagenes = document.getElementById("imagenes");
+    const total = imagenes.children.length;
+
+    function mostrarImagen() {
+        imagenes.style.transform = `translateX(-${indice * 400}px)`;
+    }
+
+    function siguiente() {
+        indice = (indice + 1) % total;
+        mostrarImagen();
+    }
+
+    function anterior() {
+        indice = (indice - 1 + total) % total;
+        mostrarImagen();
+    }
+
+    // Cambio automático cada 3 segundos
+    setInterval(siguiente, 3000);
+</script>
+
+</body>
+</html>

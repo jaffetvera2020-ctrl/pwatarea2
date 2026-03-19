@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Validación de Formulario</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ecf0f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .formulario {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="formulario">
+    <h2>Registro</h2>
+
+    <form onsubmit="return validarFormulario()">
+        <input type="text" id="nombre" placeholder="Nombre">
+        <div id="errorNombre" class="error"></div>
+
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <div id="errorCorreo" class="error"></div>
+
+        <input type="password" id="password" placeholder="Contraseña">
+        <div id="errorPassword" class="error"></div>
+
+        <button type="submit">Enviar</button>
+    </form>
+</div>
+
+<script>
+    function validarFormulario() {
+        let nombre = document.getElementById("nombre").value.trim();
+        let correo = document.getElementById("correo").value.trim();
+        let password = document.getElementById("password").value.trim();
+
+        let valido = true;
+
+        
+        document.getElementById("errorNombre").innerText = "";
+        document.getElementById("errorCorreo").innerText = "";
+        document.getElementById("errorPassword").innerText = "";
+
+        
+        if (nombre === "") {
+            document.getElementById("errorNombre").innerText = "Ingrese su nombre";
+            valido = false;
+        }
+
+        
+        if (correo === "") {
+            document.getElementById("errorCorreo").innerText = "Ingrese su correo";
+            valido = false;
+        }
+
+        if (password === "") {
+            document.getElementById("errorPassword").innerText = "Ingrese su contraseña";
+            valido = false;
+        }
+
+        return valido; 
+    }
+</script>
+
+</body>
+</html>

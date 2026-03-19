@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tareas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .contenedor {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2ecc71;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background-color: #ecf0f1;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .eliminar {
+            background-color: #e74c3c;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Lista de Tareas</h2>
+
+    <input type="text" id="tarea" placeholder="Nueva tarea">
+    <button onclick="agregarTarea()">Agregar</button>
+
+    <ul id="lista"></ul>
+</div>
+
+<script>
+    function agregarTarea() {
+        let texto = document.getElementById("tarea").value.trim();
+
+        if (texto === "") {
+            alert("Escribe una tarea");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.textContent = texto;
+
+        let boton = document.createElement("button");
+        boton.textContent = "X";
+        boton.className = "eliminar";
+
+        boton.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(boton);
+        document.getElementById("lista").appendChild(li);
+
+        document.getElementById("tarea").value = "";
+    }
+</script>
+
+</body>
+</html>
